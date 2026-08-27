@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Laboratorio Virtual de Cálculo I: errores, Taylor y propagación del error.">
+  <title>Laboratorio Virtual de Cálculo I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(','\\)'], ['$', '$']], displayMath: [['\\[','\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">∫</span><span>CalcLab</span></div>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#conceptos">Conceptos</a>
+    <a href="#ejercicios">Ejercicios</a>
+    <a href="#pendulo">Péndulo</a>
+    <a href="#desafio">Desafío</a>
+  </nav>
+  <button class="nav-toggle" aria-label="Abrir menú">☰</button>
+</header>
+
+<main>
+<section id="inicio" class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">CÁLCULO I · LABORATORIO INTERACTIVO</div>
+    <h1>Del dato medido al<br><span>resultado confiable.</span></h1>
+    <p>Explora cómo el cálculo diferencial permite medir, estimar y controlar errores en ingeniería, física, laboratorio y ciencia.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#conceptos">Comenzar laboratorio →</a>
+      <a class="btn ghost" href="#pendulo">Ir al caso del péndulo</a>
+    </div>
+    <div class="concept-strip">
+      <div><b>01</b><span>Error absoluto</span></div>
+      <div><b>02</b><span>Error relativo</span></div>
+      <div><b>03</b><span>Taylor</span></div>
+      <div><b>04</b><span>Propagación</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="orb orb1"></div><div class="orb orb2"></div>
+    <div class="formula-card">
+      <div class="formula-label">IDEA CENTRAL</div>
+      <div class="formula-big">Δy ≈ |f′(x)| Δx</div>
+      <p>Una pequeña incertidumbre en una medición puede cambiar el resultado.</p>
+    </div>
+    <div class="floating-card fc1">📏 Medición</div>
+    <div class="floating-card fc2">∑ Aproximación</div>
+    <div class="floating-card fc3">✓ Análisis</div>
+  </div>
+</section>
+
+<section class="section intro" id="conceptos">
+  <div class="section-heading">
+    <div class="eyebrow">01 · FUNDAMENTOS</div>
+    <h2>¿Por qué importa el error?</h2>
+    <p>En una situación real, una medición nunca es perfectamente exacta. El objetivo es cuantificar cuánto nos alejamos del valor de referencia y entender cómo esa incertidumbre llega al resultado final.</p>
+  </div>
+  <div class="flow">
+    <div><span>01</span><strong>MEDICIÓN</strong><small>Longitud, tiempo, masa...</small></div>
+    <i>→</i>
+    <div><span>02</span><strong>CÁLCULO</strong><small>Una fórmula transforma el dato</small></div>
+    <i>→</i>
+    <div><span>03</span><strong>RESULTADO</strong><small>Obtenemos una magnitud</small></div>
+    <i>→</i>
+    <div class="accent"><span>04</span><strong>ERROR</strong><small>Cuantificamos la incertidumbre</small></div>
+  </div>
+  <div class="real-grid">
+    <article><span class="icon">⚙</span><h3>Ingeniería</h3><p>Control de dimensiones y tolerancias de piezas.</p></article>
+    <article><span class="icon">⚖</span><h3>Laboratorio</h3><p>Comparación de mediciones experimentales con referencias.</p></article>
+    <article><span class="icon">◌</span><h3>Física</h3><p>Estimación de magnitudes como la gravedad mediante un péndulo.</p></article>
+    <article><span class="icon">≈</span><h3>Ciencia</h3><p>Aproximación de funciones cuando el cálculo exacto no es conveniente.</p></article>
+  </div>
+</section>
+
+<section class="section dark-section" id="error">
+  <div class="section-heading light">
+    <div class="eyebrow">02 · ERROR ABSOLUTO Y RELATIVO</div>
+    <h2>Dos formas de medir la diferencia</h2>
+  </div>
+  <div class="two-col">
+    <div class="theory-card">
+      <div class="formula">\(E_a=|x_v-x_a|\)</div>
+      <h3>Error absoluto</h3>
+      <p>Indica la diferencia directa entre el valor verdadero o de referencia y el valor aproximado. Conserva las unidades de la magnitud.</p>
+      <div class="formula">\(E_r(\%)=\frac{|x_v-x_a|}{|x_v|}\times100\%\)</div>
+      <h3>Error relativo porcentual</h3>
+      <p>Relaciona el error con el valor verdadero y permite comparar precisiones entre mediciones.</p>
+    </div>
+    <div class="calculator-card">
+      <div class="card-title"><span>CALCULADORA</span><b>Placa cuadrada</b></div>
+      <p class="muted">Ejemplo del desafío: \(x_a=12.4\) cm y \(x_v=12.5\) cm.</p>
+      <div class="input-grid">
+        <label>Valor aproximado \(x_a\)<input id="xa" type="number" step="any" value="12.4"></label>
+        <label>Valor verdadero \(x_v\)<input id="xv" type="number" step="any" value="12.5"></label>
+      </div>
+      <button class="btn primary full" id="calcError">Calcular error</button>
+      <div id="errorResult" class="result-box"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="propagacion">
+  <div class="section-heading">
+    <div class="eyebrow">03 · PROPAGACIÓN DEL ERROR</div>
+    <h2>Cuando el error viaja con el cálculo</h2>
+    <p>Si una magnitud depende de una medición, su incertidumbre también afecta al resultado. Para una variable usamos la aproximación diferencial de primer orden.</p>
+    <div class="formula-wide">\[\Delta y\approx|f'(x)|\Delta x\]</div>
+  </div>
+  <div class="two-col">
+    <div class="calculator-card">
+      <div class="card-title"><span>CASO REAL</span><b>Área de una placa</b></div>
+      <p class="muted">\(A=x^2\), por lo que \(A'(x)=2x\).</p>
+      <div class="input-grid">
+        <label>Lado \(x\) (cm)<input id="side" type="number" step="any" value="12.5"></label>
+        <label>Incertidumbre \(\Delta x\) (cm)<input id="sideErr" type="number" step="any" value="0.1"></label>
+      </div>
+      <button class="btn primary full" id="calcArea">Propagar error</button>
+      <div id="areaResult" class="result-box"></div>
+    </div>
+    <div class="visual-chain">
+      <div><b>12.5 cm</b><span>medición</span></div><i>↓</i>
+      <div><b>± 0.1 cm</b><span>incertidumbre</span></div><i>↓</i>
+      <div><b>A = x²</b><span>función</span></div><i>↓</i>
+      <div class="highlight"><b>ΔA</b><span>error propagado</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="taylor">
+  <div class="section-heading">
+    <div class="eyebrow">04 · SERIES DE TAYLOR</div>
+    <h2>Aproximar una función con un polinomio</h2>
+    <p>Una función puede aproximarse alrededor de un punto mediante un polinomio. A mayor grado, normalmente obtenemos una aproximación más precisa cerca del punto de expansión.</p>
+    <div class="formula-wide">\[P_n(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k\]</div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-toolbar">
+      <div><b>Visualizador de Taylor</b><span>f(x) = eˣ alrededor de a = 0</span></div>
+      <label>Grado <input id="degree" type="range" min="1" max="8" value="2"><output id="degreeOut">2</output></label>
+      <label>x de evaluación <input id="taylorX" type="number" step="0.01" value="0.3"></label>
+    </div>
+    <canvas id="taylorChart"></canvas>
+  </div>
+</section>
+
+<section class="section" id="ejercicios">
+  <div class="section-heading">
+    <div class="eyebrow">05 · EJERCICIO 2</div>
+    <h2>Aproximando \(e^{0.3}\)</h2>
+    <p>Compara Taylor de grado 1 y 2 con el valor real. Cambia \(x\) para experimentar.</p>
+  </div>
+  <div class="two-col">
+    <div class="calculator-card">
+      <div class="card-title"><span>eˣ</span><b>Comparación de aproximaciones</b></div>
+      <label>Valor de x<input id="expX" type="number" step="0.01" value="0.3"></label>
+      <button class="btn primary full" id="calcTaylor">Calcular aproximaciones</button>
+      <div id="taylorResult" class="result-box"></div>
+    </div>
+    <div class="comparison-card">
+      <div class="comparison-row header"><span>Método</span><span>Resultado</span><span>Error absoluto</span><span>Error %</span></div>
+      <div id="comparisonRows"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="lagrange">
+  <div class="section-heading">
+    <div class="eyebrow">06 · RESIDUO DE LAGRANGE</div>
+    <h2>Una cota para el error de truncamiento</h2>
+    <p>Para \(f(x)=e^x\), usando Taylor de grado 2 alrededor de \(a=0\), podemos acotar el error en \(x=0.3\) mediante:</p>
+    <div class="formula-wide">\[|R_2(0.3)|\leq\frac{e^{0.3}}{3!}(0.3)^3\]</div>
+  </div>
+  <div class="lagrange-grid">
+    <div class="metric"><small>COTA DE LAGRANGE</small><strong id="lagrangeBound">—</strong></div>
+    <div class="metric"><small>ERROR REAL P₂</small><strong id="lagrangeReal">—</strong></div>
+    <div class="metric"><small>RELACIÓN</small><strong id="lagrangeRatio">—</strong></div>
+  </div>
+  <div class="explain-box"><b>Interpretación:</b> la cota garantiza que el error no supera el valor calculado. La cota puede ser mayor que el error real porque representa un límite superior.</div>
+</section>
+
+<section class="section dark-section pendulum" id="pendulo">
+  <div class="section-heading light">
+    <div class="eyebrow">07 · CASO INTEGRADOR · EJERCICIO 3</div>
+    <h2>Laboratorio: medir la gravedad con un péndulo</h2>
+    <p>Este caso conecta error absoluto, error relativo, derivadas parciales, propagación del error y Taylor en una misma experiencia.</p>
+  </div>
+  <div class="pendulum-layout">
+    <div class="pendulum-art">
+      <div class="ceiling"></div><div class="string"></div><div class="bob"></div>
+      <div class="label-l">L</div><div class="label-t">T</div>
+      <div class="pendulum-formula">\(g=\frac{4\pi^2L}{T^2}\)</div>
+    </div>
+    <div class="calculator-card light-card">
+      <div class="card-title"><span>EXPERIMENTO</span><b>Datos de laboratorio</b></div>
+      <div class="input-grid">
+        <label>Longitud L (m)<input id="L" type="number" step="0.001" value="1.000"></label>
+        <label>ΔL (m)<input id="dL" type="number" step="0.001" value="0.002"></label>
+        <label>Período T (s)<input id="T" type="number" step="0.001" value="2.006"></label>
+        <label>ΔT (s)<input id="dT" type="number" step="0.001" value="0.004"></label>
+        <label>g referencia (m/s²)<input id="gRef" type="number" step="0.01" value="9.8"></label>
+      </div>
+      <button class="btn primary full" id="calcPendulum">Realizar experimento</button>
+      <div id="pendulumResult" class="result-box"></div>
+    </div>
+  </div>
+  <div class="analysis-grid" id="pendulumAnalysis"></div>
+</section>
+
+<section class="section" id="taylorPendulum">
+  <div class="section-heading">
+    <div class="eyebrow">08 · INTEGRACIÓN CON TAYLOR</div>
+    <h2>Linealizar el período del péndulo</h2>
+    <p>Con \(L\) fijo, tratamos \(g\) como función de \(T\): \(g(T)=4\pi^2L/T^2\). Construimos el Taylor de grado 1 alrededor de \(T=2\).</p>
+  </div>
+  <div class="two-col">
+    <div class="calculator-card">
+      <div class="card-title"><span>TAYLOR DE GRADO 1</span><b>g(T) alrededor de 2 s</b></div>
+      <label>Longitud L (m)<input id="LT" type="number" step="0.001" value="1.000"></label>
+      <label>Período a aproximar (s)<input id="TT" type="number" step="0.001" value="2.006"></label>
+      <button class="btn primary full" id="calcPendTaylor">Calcular Taylor</button>
+      <div id="pendTaylorResult" class="result-box"></div>
+    </div>
+    <div class="chart-card compact"><canvas id="pendTaylorChart"></canvas></div>
+  </div>
+</section>
+
+<section class="section alt" id="simulador">
+  <div class="section-heading">
+    <div class="eyebrow">09 · SIMULADOR</div>
+    <h2>Experimenta con tus propias mediciones</h2>
+    <p>Elige una función, introduce una medición y observa cómo se propaga su incertidumbre.</p>
+  </div>
+  <div class="sim-grid">
+    <div class="calculator-card">
+      <div class="input-grid">
+        <label>Función<select id="simFn">
+          <option value="square">y = x²</option>
+          <option value="sqrt">y = √x</option>
+          <option value="exp">y = eˣ</option>
+          <option value="inverse">y = 1/x</option>
+        </select></label>
+        <label>Valor x<input id="simX" type="number" step="any" value="12.5"></label>
+        <label>Incertidumbre Δx<input id="simDx" type="number" step="any" value="0.1"></label>
+      </div>
+      <button class="btn primary full" id="calcSim">Experimentar</button>
+    </div>
+    <div id="simResult" class="result-box large"></div>
+  </div>
+</section>
+
+<section class="section" id="desafio">
+  <div class="section-heading">
+    <div class="eyebrow">10 · MODO DESAFÍO</div>
+    <h2>¿Cuánto has aprendido?</h2>
+    <p>Responde y recibe una explicación inmediata.</p>
+  </div>
+  <div id="quiz" class="quiz-card"></div>
+</section>
+
+<section class="section alt">
+  <div class="section-heading">
+    <div class="eyebrow">CIERRE</div>
+    <h2>¿Qué aprendimos?</h2>
+  </div>
+  <div class="learn-grid">
+    <article><b>01</b><h3>Error absoluto</h3><p>Mide la diferencia directa entre referencia y aproximación.</p></article>
+    <article><b>02</b><h3>Error relativo</h3><p>Dimensiona el error respecto al valor verdadero.</p></article>
+    <article><b>03</b><h3>Taylor</h3><p>Convierte una función en una aproximación polinómica local.</p></article>
+    <article><b>04</b><h3>Lagrange</h3><p>Proporciona una cota para el error de truncamiento.</p></article>
+    <article><b>05</b><h3>Propagación</h3><p>Estima cómo las incertidumbres de entrada afectan al resultado.</p></article>
+    <article><b>06</b><h3>Vida real</h3><p>Las herramientas permiten evaluar mediciones y decisiones experimentales.</p></article>
+  </div>
+</section>
+
+
+</main>
+
+<footer>
+  <div class="brand"><span class="brand-mark">∫</span><span>CalcLab</span></div>
+  <p>Laboratorio Virtual de Cálculo I · Desafío Integrador</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
